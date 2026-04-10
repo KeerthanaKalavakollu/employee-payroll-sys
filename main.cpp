@@ -1,3 +1,5 @@
+#include <iostream>
+using namespace std;
 #include <algorithm>
 #include <sstream>
 #include <string>
@@ -133,5 +135,83 @@ public:
 };
 
 int main() {
+    PayrollSystem ps;
+    int choice;
+
+    do {
+        cout << "\n--- Payroll System Menu ---\n";
+        cout << "1. Add Employee\n";
+        cout << "2. Update OT Hours\n";
+        cout << "3. Generate Payslip\n";
+        cout << "4. Total Payout\n";
+        cout << "5. Highest Paid Employee\n";
+        cout << "6. Exit\n";
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        if (choice == 1) {
+            int id, ot;
+            double basic;
+            string name;
+
+            cout << "Enter Employee ID: ";
+            cin >> id;
+            cin.ignore();
+
+            cout << "Enter Name: ";
+            getline(cin, name);
+
+            cout << "Enter Basic Pay: ";
+            cin >> basic;
+
+            cout << "Enter OT Hours: ";
+            cin >> ot;
+
+            if (ps.addEmployee(id, name, basic, ot))
+                cout << "Employee added successfully.\n";
+            else
+                cout << "Failed to add employee.\n";
+        }
+
+        else if (choice == 2) {
+            int id, ot;
+            cout << "Enter Employee ID: ";
+            cin >> id;
+
+            cout << "Enter new OT Hours: ";
+            cin >> ot;
+
+            if (ps.updateOT(id, ot))
+                cout << "OT updated successfully.\n";
+            else
+                cout << "Failed to update OT.\n";
+        }
+
+        else if (choice == 3) {
+            int id;
+            cout << "Enter Employee ID: ";
+            cin >> id;
+
+            cout << "\n" << ps.generatePayslip(id) << "\n";
+        }
+
+        else if (choice == 4) {
+            cout << "Total Payout: " << ps.totalPayout() << "\n";
+        }
+
+        else if (choice == 5) {
+            cout << ps.highestPaidSummary() << "\n";
+        }
+
+        else if (choice == 6) {
+            cout << "Exiting...\n";
+        }
+
+        else {
+            cout << "Invalid choice!\n";
+        }
+
+    } while (choice != 6);
+
     return 0;
 }
